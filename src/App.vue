@@ -36,11 +36,8 @@
         <KioskSpeakers v-if="view === 'speakers'" :speakers="speakers"    :accent-color="ACCENT" :orientation="orientation" />
         <KioskSponsors v-if="view === 'sponsors'" :partners="allPartners" :partner-types="partnerTypes" :accent-color="ACCENT" :orientation="orientation" />
 
-        <div v-if="view === 'floorplan'" class="kiosk__floorplan" :class="`kiosk__floorplan--${orientation}`">
-          <!-- Floor plan image will be provided later. Drop it into
-               src/assets/kiosk/floor-plan.png and uncomment: -->
-          <!-- <img src="@/assets/kiosk/floor-plan.png" alt="Floor plan" /> -->
-          <p>Floor plan coming soon</p>
+        <div v-if="view === 'map'" class="kiosk__map" :class="`kiosk__map--${orientation}`">
+          <KioskMap />
         </div>
       </main>
     </template>
@@ -53,10 +50,11 @@ import KioskMenu from '@/components/KioskMenu.vue'
 import KioskAgenda from '@/components/KioskAgenda.vue'
 import KioskSpeakers from '@/components/KioskSpeakers.vue'
 import KioskSponsors from '@/components/KioskSponsors.vue'
+import KioskMap from '@/components/KioskMap.vue'
 import { speakers, sections, allPartners, partnerTypes } from '@/data/Cannes'
 import { useOrientation } from '@/composables/useOrientation'
 
-type KioskView = 'menu' | 'agenda' | 'speakers' | 'sponsors' | 'floorplan'
+type KioskView = 'menu' | 'agenda' | 'speakers' | 'sponsors' | 'map'
 
 const ACCENT = '#FFD60A'          // event.accentColour of Cannes 2026
 const IDLE_TIMEOUT_MS = 120_000   // return to menu after 2 min of inactivity
@@ -70,7 +68,7 @@ const viewTitle = computed(() => ({
   agenda: 'Agenda',
   speakers: 'Speakers',
   sponsors: 'Sponsors',
-  floorplan: 'Plan'
+  map: 'Events'
 }[view.value]))
 
 const go = (target: KioskView) => {
@@ -184,14 +182,14 @@ onBeforeUnmount(() => {
 
 .kiosk__content { padding-bottom: 80px; }
 
-.kiosk__floorplan {
+.kiosk__map {
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 40px;
   color: #d0d0d0;
 }
-.kiosk__floorplan--portrait  { min-height: 1500px; }
-.kiosk__floorplan--landscape { min-height: 780px; }
-.kiosk__floorplan img { width: 100%; height: auto; }
+.kiosk__map--portrait  { height: 1500px; }
+.kiosk__map--landscape { height: 780px; }
+.kiosk__map img { width: 100%; height: auto; }
 </style>

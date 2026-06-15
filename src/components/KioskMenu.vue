@@ -27,8 +27,8 @@
       <button type="button" class="kmenu__btn kmenu__btn--landscape" @click="$emit('navigate', 'sponsors')">
         <img class="kmenu__icon kmenu__icon--landscape" src="@/assets/img/kiosk-btn-sponsors-landscape.png" alt="Sponsors" />
       </button>
-      <button type="button" class="kmenu__btn kmenu__btn--landscape" @click="$emit('navigate', 'floorplan')">
-        <img class="kmenu__icon kmenu__icon--landscape" src="@/assets/img/kiosk-btn-floorplan-landscape.png" alt="Floor plan" />
+      <button type="button" class="kmenu__btn kmenu__btn--landscape" @click="$emit('navigate', 'map')">
+        <img class="kmenu__icon kmenu__icon--landscape" src="@/assets/img/kiosk-btn-map-landscape.png" alt="Map" />
       </button>
     </nav>
   </div>
@@ -48,8 +48,8 @@
       <button type="button" class="kmenu__btn kmenu__btn--portrait" @click="$emit('navigate', 'sponsors')">
         <img class="kmenu__icon kmenu__icon--portrait" src="@/assets/img/kiosk-btn-sponsors.png" alt="Sponsors" />
       </button>
-      <button type="button" class="kmenu__btn kmenu__btn--portrait" @click="$emit('navigate', 'floorplan')">
-        <img class="kmenu__icon kmenu__icon--portrait" src="@/assets/img/kiosk-btn-floorplan.png" alt="Floor plan" />
+      <button type="button" class="kmenu__btn kmenu__btn--portrait" @click="$emit('navigate', 'map')">
+        <img class="kmenu__icon kmenu__icon--portrait" src="@/assets/img/kiosk-btn-map.png" alt="Map" />
       </button>
     </nav>
 
@@ -66,7 +66,7 @@ defineProps({
   orientation: { type: String as PropType<Orientation>, default: 'portrait' }
 })
 defineEmits<{
-  (e: 'navigate', view: 'agenda' | 'speakers' | 'sponsors' | 'floorplan'): void
+  (e: 'navigate', view: 'agenda' | 'speakers' | 'sponsors' | 'map'): void
 }>()
 </script>
 

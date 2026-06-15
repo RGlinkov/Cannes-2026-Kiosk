@@ -24,7 +24,7 @@ either way — no build flag needed.
 | Agenda | 3 day tabs → part filter → session list → full-screen session details (description, speakers, moderators, sponsors) |
 | Speakers | 3-column speaker wall (85 speakers) |
 | Sponsors | Partners grouped by tier, logo size decreasing per tier |
-| Floor plan | Placeholder — drop the image in when it arrives (see below) |
+| Event | Map with pinned events |
 
 Sub-pages have a sticky bar with a large **Menu** button. After **2 minutes**
 of inactivity the kiosk returns to the menu automatically

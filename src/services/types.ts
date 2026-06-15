@@ -48,3 +48,43 @@ export interface EventSection {
   slots?: EventSlot[]
   groups?: EventSlotGroup[]
 }
+
+export interface Country {
+  id: number;
+  name: string;
+  isoCode: string;
+}
+
+export interface EventType {
+  id: number;
+  name: string;
+}
+
+export interface Event {
+  id: number;
+  name: string;
+  type: EventType;
+  eventTypeId: number;
+  logoImageUrl: string;
+  pressReleaseUrl: string | null;
+  accentColour: string | null;
+  place?: string;
+  country: Country;
+  isActive: boolean;
+  slogan: string | null;
+  sponsorName: string | null,
+  sponsorLogoImageUrl: string | null,
+  sponsorLink: string | null,
+
+  showImages: boolean;
+  showVideos: boolean;
+
+  startDate: Date;
+  startTime: string | null;
+  endDate?: Date;
+  sections: EventSection[];
+
+  useSimpleRegistration: boolean;
+  latitude?: number | null;
+  longitude?: number | null;
+}
