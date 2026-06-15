@@ -7,7 +7,7 @@
        restarts the 30 s timer.
 -->
 <template>
-  <div class="kspeakers">
+  <div class="kspeakers" :class="`kspeakers--${orientation}`">
 
     <div class="kspeakers__top">
       <p class="kspeakers__count">
@@ -21,16 +21,18 @@
     </div>
 
     <Transition name="kpage" mode="out-in">
-      <div class="kspeakers__grid" :key="page">
-        <div v-for="(speaker, i) in pageSpeakers" :key="speaker.fullName" class="kspeakers__card">
-          <img v-if="speaker.avatarUrl" :src="speaker.avatarUrl" :alt="speaker.fullName" class="kspeakers__img" />
-          <div v-else class="kspeakers__img kspeakers__img--placeholder">
+      <div class="kspeakers__grid" :class="`kspeakers__grid--${orientation}`" :key="page">
+        <div v-for="speaker in pageSpeakers" :key="speaker.fullName" class="kspeakers__card">
+          <img v-if="speaker.avatarUrl" :src="speaker.avatarUrl" :alt="speaker.fullName"
+            class="kspeakers__img" :class="`kspeakers__img--${orientation}`" />
+          <div v-else class="kspeakers__img kspeakers__img--placeholder"
+            :class="`kspeakers__img--${orientation}`">
             {{ initials(speaker.fullName) }}
           </div>
-          <h3 class="kspeakers__name">{{ speaker.fullName }}</h3>
+          <h3 class="kspeakers__name" :class="`kspeakers__name--${orientation}`">{{ speaker.fullName }}</h3>
           <div class="kspeakers__info">
-            <p class="kspeakers__company">{{ speaker.company }}</p>
-            <p class="kspeakers__position">{{ speaker.position }}</p>
+            <p class="kspeakers__company" :class="`kspeakers__company--${orientation}`">{{ speaker.company }}</p>
+            <p class="kspeakers__position" :class="`kspeakers__position--${orientation}`">{{ speaker.position }}</p>
           </div>
         </div>
       </div>
@@ -46,23 +48,26 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, PropType } from 'vue'
 import { Speaker } from '@/services/types'
+import type { Orientation } from '@/composables/useOrientation'
 
 const props = defineProps({
   speakers: { type: Object as PropType<Speaker[]>, required: true },
-  accentColor: { type: String, required: true }
+  accentColor: { type: String, required: true },
+  orientation: { type: String as PropType<Orientation>, default: 'portrait' }
 })
 
-const PAGE_SIZE = 9              // 3 columns x 3 rows fits 1080 x 1920 without scrolling
+// portrait: 3 cols x 3 rows; landscape: 5 cols x 2 rows — both fit without scrolling
+const PAGE_SIZE = computed(() => props.orientation === 'landscape' ? 10 : 9)
 const ROTATE_EVERY_MS = 30_000   // rotate to the next group of speakers every 30 s
 
 const page = ref(0)
 const progressKey = ref(0)       // re-mounts the progress bar to restart its CSS animation
 
-const pageCount = computed(() => Math.max(1, Math.ceil(props.speakers.length / PAGE_SIZE)))
+const pageCount = computed(() => Math.max(1, Math.ceil(props.speakers.length / PAGE_SIZE.value)))
 const pageSpeakers = computed(() =>
-  props.speakers.slice(page.value * PAGE_SIZE, (page.value + 1) * PAGE_SIZE))
-const rangeStart = computed(() => page.value * PAGE_SIZE + 1)
-const rangeEnd = computed(() => Math.min((page.value + 1) * PAGE_SIZE, props.speakers.length))
+  props.speakers.slice(page.value * PAGE_SIZE.value, (page.value + 1) * PAGE_SIZE.value))
+const rangeStart = computed(() => page.value * PAGE_SIZE.value + 1)
+const rangeEnd = computed(() => Math.min((page.value + 1) * PAGE_SIZE.value, props.speakers.length))
 
 let rotateTimer = 0
 
@@ -97,9 +102,11 @@ onBeforeUnmount(() => window.clearInterval(rotateTimer))
 .kspeakers {
   display: flex;
   flex-direction: column;
-  height: 1700px; /* 1920 - 140 top bar - 80 page padding */
   padding: 32px 48px 0;
 }
+/* fill the area below the 140px top bar, minus the 80px page padding */
+.kspeakers--portrait  { height: 1700px; } /* 1920 - 140 - 80 */
+.kspeakers--landscape { height: 860px; }  /* 1080 - 140 - 80 */
 
 /* ---- header row: range + manual nav ---- */
 .kspeakers__top {
@@ -150,9 +157,15 @@ onBeforeUnmount(() => window.clearInterval(rotateTimer))
 .kspeakers__grid {
   flex: 1;
   display: grid;
+  gap: 15px 28px;
+}
+.kspeakers__grid--portrait {
   grid-template-columns: repeat(3, 1fr);
   grid-template-rows: repeat(3, 1fr);
-  gap: 15px 28px;
+}
+.kspeakers__grid--landscape {
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(2, 1fr);
 }
 
 /* page crossfade */
@@ -175,30 +188,43 @@ onBeforeUnmount(() => window.clearInterval(rotateTimer))
 }
 
 .kspeakers__img {
-  width: 270px;
-  height: 270px;
   border-radius: 50%;
   object-fit: cover;
   background: var(--accent);
   border: 4px solid rgba(255, 255, 255, 0.12);
 }
+.kspeakers__img--portrait {
+  width: 270px;
+  height: 270px;
+}
+.kspeakers__img--landscape {
+  width: 190px;
+  height: 190px;
+}
 .kspeakers__img--placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 84px;
   font-weight: 700;
   color: #0b0b0e;
 }
+.kspeakers__img--placeholder.kspeakers__img--portrait { font-size: 84px; }
+.kspeakers__img--placeholder.kspeakers__img--landscape { font-size: 60px; }
 
 .kspeakers__name {
-  margin: 16px 4px 10px;
-  font-size: 25px;
   font-weight: 700;
   line-height: 1.05;
   text-align: center;
   text-transform: uppercase;
   letter-spacing: -0.03em;
+}
+.kspeakers__name--portrait {
+  margin: 16px 4px 10px;
+  font-size: 25px;
+}
+.kspeakers__name--landscape {
+  margin: 12px 4px 8px;
+  font-size: 22px;
 }
 
 .kspeakers__info {
@@ -208,21 +234,29 @@ onBeforeUnmount(() => window.clearInterval(rotateTimer))
   text-align: center;
 }
 .kspeakers__company {
-  font-size: 23px;
   font-weight: 800;
   text-transform: uppercase;
   margin-bottom: 6px;
 }
+.kspeakers__company--portrait  { font-size: 23px; }
+.kspeakers__company--landscape { font-size: 21px; }
+
 .kspeakers__position {
-  font-size: 19px;
   font-weight: 500;
   line-height: 1.2;
   color: #d0d0d0;
   /* long titles (e.g. Ravi Dhar) get clamped so rows stay even */
   display: -webkit-box;
-  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+.kspeakers__position--portrait {
+  font-size: 19px;
+  -webkit-line-clamp: 3;
+}
+.kspeakers__position--landscape {
+  font-size: 18px;
+  -webkit-line-clamp: 2;
 }
 
 /* ---- 30 s rotation progress (thin accent line at the bottom) ---- */

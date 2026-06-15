@@ -1,14 +1,18 @@
 <!-- App.vue — kiosk shell for INSIGHTS CANNES 2026.
-     Target device: 1080 x 1920 portrait touch screen.
+     Supports two panel orientations:
+       • portrait  1080 x 1920
+       • landscape 1920 x 1080
+     Orientation is derived from the viewport (see useOrientation).
      Navigation is internal state, so the kiosk stays on one URL.
      After IDLE_TIMEOUT_MS without a touch it returns to the menu. -->
 <template>
-  <div class="kiosk" :style="{ '--accent': ACCENT }">
+  <div class="kiosk" :class="`kiosk--${orientation}`" :style="{ '--accent': ACCENT }">
 
     <!-- ============ MENU ============ -->
     <KioskMenu
       v-if="view === 'menu'"
       :accent-color="ACCENT"
+      :orientation="orientation"
       @navigate="go" />
 
     <!-- ============ SUB PAGES ============ -->
@@ -29,10 +33,10 @@
 
       <main class="kiosk__content">
         <KioskAgenda   v-if="view === 'agenda'"   :sections="sections"    :accent-color="ACCENT" :show-speakers="true" />
-        <KioskSpeakers v-if="view === 'speakers'" :speakers="speakers"    :accent-color="ACCENT" />
-        <KioskSponsors v-if="view === 'sponsors'" :partners="allPartners" :partner-types="partnerTypes" :accent-color="ACCENT" />
+        <KioskSpeakers v-if="view === 'speakers'" :speakers="speakers"    :accent-color="ACCENT" :orientation="orientation" />
+        <KioskSponsors v-if="view === 'sponsors'" :partners="allPartners" :partner-types="partnerTypes" :accent-color="ACCENT" :orientation="orientation" />
 
-        <div v-if="view === 'floorplan'" class="kiosk__floorplan">
+        <div v-if="view === 'floorplan'" class="kiosk__floorplan" :class="`kiosk__floorplan--${orientation}`">
           <!-- Floor plan image will be provided later. Drop it into
                src/assets/kiosk/floor-plan.png and uncomment: -->
           <!-- <img src="@/assets/kiosk/floor-plan.png" alt="Floor plan" /> -->
@@ -50,11 +54,14 @@ import KioskAgenda from '@/components/KioskAgenda.vue'
 import KioskSpeakers from '@/components/KioskSpeakers.vue'
 import KioskSponsors from '@/components/KioskSponsors.vue'
 import { speakers, sections, allPartners, partnerTypes } from '@/data/Cannes'
+import { useOrientation } from '@/composables/useOrientation'
 
 type KioskView = 'menu' | 'agenda' | 'speakers' | 'sponsors' | 'floorplan'
 
 const ACCENT = '#FFD60A'          // event.accentColour of Cannes 2026
 const IDLE_TIMEOUT_MS = 120_000   // return to menu after 2 min of inactivity
+
+const { orientation } = useOrientation()
 
 const view = ref<KioskView>('menu')
 
@@ -91,16 +98,22 @@ onBeforeUnmount(() => {
 </script>
 
 <style scoped>
-/* Designed for a fixed 1080 x 1920 portrait panel. */
+/* Two fixed panel sizes: portrait 1080x1920, landscape 1920x1080. */
 .kiosk {
-  width: 1080px;
-  min-height: 1920px;
   margin: 0 auto;
   background: #0b0b0e;
   color: #f5f5f5;
   user-select: none;
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+.kiosk--portrait {
+  width: 1080px;
+  min-height: 1920px;
+}
+.kiosk--landscape {
+  width: 1920px;
+  min-height: 1080px;
 }
 
 /* ---- top bar on sub pages ---- */
@@ -175,9 +188,10 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 1500px;
   font-size: 40px;
   color: #d0d0d0;
 }
+.kiosk__floorplan--portrait  { min-height: 1500px; }
+.kiosk__floorplan--landscape { min-height: 780px; }
 .kiosk__floorplan img { width: 100%; height: auto; }
 </style>

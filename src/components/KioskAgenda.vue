@@ -305,7 +305,7 @@ watch([activeDay, activeGroup], () => window.scrollTo({ top: 0 }))
 }
 .kdialog__panel {
   width: 980px;
-  max-height: 1700px;
+  max-height: 90vh;
   display: flex;
   flex-direction: column;
   background: #15151a;
