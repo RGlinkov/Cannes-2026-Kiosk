@@ -1,10 +1,10 @@
 // Partners & sponsors. Logos: drop PNGs into src/assets/sponsors/
 // named lowercase without separators (e.g. curveanalytics.png).
-import { Partner } from '@/types'
-import logo from '@/assets/logo.svg'
+import logo from '@/assets/img/logo.svg'
 import { simplifyKeys } from './../helpers'
+import { Partner } from '@/servises/types';
 
-const logos = simplifyKeys(import.meta.glob('@/assets/sponsors/*.png', {
+const logos = simplifyKeys(import.meta.glob('@/assets/img/cannes-2026/sponsors/*.png', {
   import: 'default',
   eager: true
 }))
@@ -27,7 +27,7 @@ export const CurveAnalytics: Partner = {
   name: 'Curve Analytics',
   type: 'Main sponsor',
   companyUrl: 'https://curveanalytics.co.uk/',
-  logoUrl: logos[getLogoKey('Curve Analytics')]
+  logoUrl: logos[getLogoKey('Curve Analytics')] || ''
 };
 
 export const QuiltAI: Partner = {
@@ -135,7 +135,30 @@ export const ElectricTwin: Partner = {
   logoUrl: logos[getLogoKey('Electric Twin')] || ''
 };
 
-export const allPartners: Partner[] = [
-  InsightsLighthouse, CurveAnalytics, QuiltAI, BoltInsights, GMC2, Behaviorally, Zappi, DVJInsights, EyeSee, Appinio, Stravito, Kantar, Hotspex, Dynata, Cint, Prelaunch, ElectricTwin
-];
+export const DeltaLabs: Partner = {
+  name: 'Delta Labs',
+  type: 'Silent sponsors',
+  companyUrl: 'https://www.delta-labs.ch/',
+  logoUrl: logos[getLogoKey('Delta Labs')] || ''
+};
 
+export const allPartners: Partner[] = [
+  InsightsLighthouse,
+  CurveAnalytics,
+  QuiltAI,
+  BoltInsights,
+  GMC2,
+  Behaviorally,
+  Zappi,
+  DVJInsights,
+  EyeSee,
+  Appinio,
+  Stravito,
+  Kantar,
+  Hotspex,
+  Dynata,
+  Cint,
+  Prelaunch,
+  ElectricTwin,
+  DeltaLabs,
+];

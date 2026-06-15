@@ -121,7 +121,7 @@
 
 <script setup lang="ts">
 import { ref, computed, watch, PropType } from 'vue'
-import { EventSection, EventSlot, Speaker } from '@/types'
+import { EventSection, EventSlot, Speaker } from '@/services/types'
 import { formatDateOnly } from '@/utils/date'
 
 const props = defineProps({

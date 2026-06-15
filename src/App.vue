@@ -23,7 +23,7 @@
           CANNES&nbsp;2026
         </span>
         <span class="kiosk__bar-logo">
-          <img src="@/assets/logo.svg"/>
+          <img src="@/assets/img/logo.svg"/>
         </span>
       </header>
 

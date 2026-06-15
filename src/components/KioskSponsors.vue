@@ -56,7 +56,7 @@
 <script setup lang="ts">
 import { ref, PropType } from 'vue'
 import QRCode from 'qrcode'
-import { Partner } from '@/types'
+import { Partner } from '@/services/types'
 
 const props = defineProps({
   partners: { type: Object as PropType<Partner[]>, required: true },

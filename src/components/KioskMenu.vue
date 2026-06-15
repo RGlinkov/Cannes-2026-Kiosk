@@ -5,24 +5,24 @@
 -->
 <template>
   <div class="kmenu">
-    <img class="kmenu__header" src="@/assets/kiosk/kiosk-header.png" alt="Insights Cannes 2026" />
+    <img class="kmenu__header" src="@/assets/img/kiosk-header.png" alt="Insights Cannes 2026" />
 
     <nav class="kmenu__grid">
       <button type="button" class="kmenu__btn" @click="$emit('navigate', 'agenda')">
-        <img src="@/assets/kiosk/kiosk-btn-agenda.png" alt="Agenda" />
+        <img src="@/assets/img/kiosk-btn-agenda.png" alt="Agenda" />
       </button>
       <button type="button" class="kmenu__btn" @click="$emit('navigate', 'speakers')">
-        <img src="@/assets/kiosk/kiosk-btn-speakers.png" alt="Speakers" />
+        <img src="@/assets/img/kiosk-btn-speakers.png" alt="Speakers" />
       </button>
       <button type="button" class="kmenu__btn" @click="$emit('navigate', 'sponsors')">
-        <img src="@/assets/kiosk/kiosk-btn-sponsors.png" alt="Sponsors" />
+        <img src="@/assets/img/kiosk-btn-sponsors.png" alt="Sponsors" />
       </button>
       <button type="button" class="kmenu__btn" @click="$emit('navigate', 'floorplan')">
-        <img src="@/assets/kiosk/kiosk-btn-floorplan.png" alt="Floor plan" />
+        <img src="@/assets/img/kiosk-btn-floorplan.png" alt="Floor plan" />
       </button>
     </nav>
 
-    <img class="kmenu__footer" src="@/assets/kiosk/kiosk-footer.png" alt="" />
+    <img class="kmenu__footer" src="@/assets/img/kiosk-footer.png" alt="" />
   </div>
 </template>
 

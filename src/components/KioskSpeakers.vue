@@ -45,7 +45,7 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted, onBeforeUnmount, PropType } from 'vue'
-import { Speaker } from '@/types'
+import { Speaker } from '@/services/types'
 
 const props = defineProps({
   speakers: { type: Object as PropType<Speaker[]>, required: true },

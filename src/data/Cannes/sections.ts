@@ -1,11 +1,16 @@
 // The three event days, assembled from slots and groups.
-import { EventSection } from '@/types'
+
 import {
-  day1Slots, day2Slots, day3Slots
+  day1Slots,
+  day2Slots,
+  day3Slots
 } from './slots'
 import {
-  day1Groups, day2Groups, day3Groups
+  day1Groups,
+  day2Groups,
+  day3Groups
 } from './groups'
+import { EventSection } from '@/servises/types';
 
 // ==================== SECTIONS ====================
 export const day1Section: EventSection = {
@@ -38,4 +43,5 @@ export const day3Section: EventSection = {
   groups: day3Groups
 };
 
+// ==================== ALL SECTIONS ====================
 export const sections: EventSection[] = [day1Section, day2Section, day3Section];
