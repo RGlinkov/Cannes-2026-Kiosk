@@ -821,6 +821,24 @@ export const LouiseLeitsch: Speaker = {
   linkedInUrl: 'https://www.linkedin.com/in/louise-leitsch-987b21175'
 };
 
+export const NamitaMediratta: Speaker = {
+  fullName: 'Namita Mediratta',
+  company: 'Unilever',
+  position: 'Global Insights, Deos',
+  country: 'United Kingdom',
+  avatarUrl: avatars[getAvatarKey('Namita Mediratta')],
+  linkedInUrl: 'https://www.linkedin.com/in/namita-mediratta-534133a'
+};
+
+export const RisaDuesing: Speaker = {
+  fullName: 'Risa Duesing',
+  company: 'Kraft Heinz',
+  position: '',
+  country: '',
+  avatarUrl: avatars[getAvatarKey('Risa Duesing')],
+  linkedInUrl: ''
+};
+
 // ==================== ALL SPEAKERS ====================
 export const speakers: Speaker[] = [
   LiubovRuchinskaya,
@@ -913,4 +931,6 @@ export const speakers: Speaker[] = [
   JasmineDawson,
   SophieBaillyMaitre,
   LouiseLeitsch,
+  NamitaMediratta,
+  RisaDuesing,
 ];
