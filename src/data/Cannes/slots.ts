@@ -40,7 +40,6 @@ import {
   JessicaReiter,
   JoanTan,
   JoannaDumont,
-  JordanCursner,
   JulianPrynn,
   KalindiMehta,
   KimferFlaneryRye,
@@ -66,6 +65,7 @@ import {
   RaquelNavarro,
   RaviDhar,
   RichardMoore,
+  RisaDuesing,
   RobertKitching,
   RossDempsey,
   SabrinaGoddenTuma,
@@ -128,6 +128,7 @@ export const day1Slots: EventSlot[] = [
     endTime: '10:30',
     description: `<p><b>We open our event, Navigating the Sea of Change, with Day 1: Setting the Course - an exclusive experience aboard a private yacht, bringing together 100 selected executives for a morning of networking, thought leadership, and meaningful conversations on open water.</b></p><p>As we cruise through the harbor, guests will enjoy a curated program of keynote presentations and panel discussions featuring industry leaders, innovators, and decision-makers. The unique setting creates exceptional opportunities to exchange ideas, build valuable connections, and gain fresh perspectives while enjoying spectacular waterfront views.</p><p>With capacity limited to just 100 participants.</p>`,
     group: seaCruiseGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Opening remarks by the host',
@@ -136,6 +137,7 @@ export const day1Slots: EventSlot[] = [
     description: `<p><b>Liubov will open Day 1, Setting the Course.</b></p><p>Throughout the day, we will explore why the old maps no longer work and what needs to change in the role of insights and marketing leadership.</p>`,
     speakers: [LiubovRuchinskaya],
     group: seaCruiseGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Algorithm Insights - The New Frontier for Insights',
@@ -145,6 +147,7 @@ export const day1Slots: EventSlot[] = [
     description: `<p><b>The traditional model of consumer choice is collapsing, and most brands are not ready for what comes next.</b></p><p>For decades, brands competed in markets shaped by human decisions, from consumers to retailers to media planners. Today, algorithms and AI agents are taking over that role, actively determining what gets seen, recommended and chosen across media, content and commerce. As choice is filtered down to a handful of options, the rules of visibility, relevance and growth are fundamentally changing.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Rethink visibility in an algorithmic world, where agents filter media exposure, content discovery and product selection</li><li class='agenda-dialog__description__list-item'>Understand the collapse of choice, from hundreds of SKUs to a short AI-curated shortlist, and its impact on competition</li><li class='agenda-dialog__description__list-item'>Adapt your insights and marketing playbooks, so your brand is prioritised, recommended and trusted by machines and humans</li></ul>`,
     speakers: [VijayRaj],
     group: seaCruiseGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Reshaping the future of the the Insights Industry: recap of the CIOs\' strategic session',
@@ -154,6 +157,7 @@ export const day1Slots: EventSlot[] = [
     description: `<p><b>The insights industry is at a turning point, and its future relevance is not guaranteed.</b></p><p>As AI transforms how decisions are made, the role of insights is being challenged, reshaped and in some cases commoditised. This Forum brought together industry leaders to move beyond trends and surface the defining problems that will determine whether insights grows in influence or fades into the background.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Understand the core tensions shaping the industry, including where AI is expanding impact versus where it is replacing traditional insights work</li><li class='agenda-dialog__description__list-item'>Identify the defining problems the industry must solve, moving from broad themes to sharp, debate‑worthy questions that highlight real risk and urgency</li><li class='agenda-dialog__description__list-item'>Reframe the role of insights for the future, clarifying where human intelligence creates unique value and how the function can remain influential in AI‑driven decision-making</li></ul>`,
     speakers: [JoannaDumont],
     group: seaCruiseGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Decoding the Digital Proxy: Understanding the Consumer Who Outsources Their Choices',
@@ -164,6 +168,7 @@ export const day1Slots: EventSlot[] = [
     speakers: [AshishVerma, ThomasWalker, TonyCostella],
     moderators: [ValentinaTarchinskaya],
     group: seaCruiseGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Networking Lunch',
@@ -171,6 +176,7 @@ export const day1Slots: EventSlot[] = [
     endTime: '13:30',
     type: 'Networking',
     group: day1MiddayGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Setting the Course at the turbulent times (summary of Monaco off-site event prior Cannes week)',
@@ -181,6 +187,7 @@ export const day1Slots: EventSlot[] = [
     speakers: [MyraldaDerks, FlavioMarcondes, KalindiMehta],
     moderators: [LiubovRuchinskaya],
     group: day1MiddayGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Beyond the Algorithm: Importance of Human Insights in an Agentic World',
@@ -190,12 +197,14 @@ export const day1Slots: EventSlot[] = [
     description: `<p><b>As agentic AI evolves from a productivity tool to the primary architect of customer decisions, algorithms are beginning to mediate, filter, and dictate the buyer’s journey. Drawing on YCCI’s latest research and dialogues with over 25 CMOs, this session discusses three structural shifts reshaping the AI-consumer interface and its implications for the role of insights and marketing in driving brand building and enterprise growth.</b></p>`,
     speakers: [RaviDhar],
     group: day1MiddayGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Cruising in open water',
     startTime: '14:30',
     endTime: '15:00',
     group: day1MiddayGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'Yacht Relaxation & Swimming',
@@ -204,26 +213,31 @@ export const day1Slots: EventSlot[] = [
     type: 'Networking',
     description: `<p><b>Enjoy a relaxed afternoon at sea with opportunities for swimming, sunbathing, and informal networking in an exclusive setting aboard a private yacht.</b></p>`,
     group: day1AfternoonGroup,
+    location: 'Yacht Cruise, Port Pierre Canto',
   },
   {
     name: 'The tools have changed. Has your thinking?',
     startTime: '15:30',
     endTime: '16:30',
     type: 'Learning Lab',
-    description: `<p><b>AI is no longer augmenting consumer research, it's fundamentally reshaping it. In this masterclass presented by Bolt Insight, participants will explore how brand perception is becoming increasingly co-authored by models and how consumer decisions are moving beyond the reach of traditional trackers. Through case studies across beauty, FMCG, and tech, the session examines how AI is transforming marketing, insight practices, and the role of human judgment itself, leaving attendees with a clearer understanding of what it means to become an orchestrator, not just an analyst, in the age of AI.</b></p>`,
+    description: `<p><b>AI is no longer augmenting consumer research, it's fundamentally reshaping it.</b></p><p>In this masterclass presented by Bolt Insight, participants will explore how brand perception is becoming increasingly co-authored by models and how consumer decisions are moving beyond the reach of traditional trackers. Through case studies across beauty, FMCG, and tech, the session examines how AI is transforming marketing, insight practices, and the role of human judgment itself, leaving attendees with a clearer understanding of what it means to become an orchestrator, not just an analyst, in the age of AI.</p>`,
     speakers: [RobertKitching],
     sponsors: [BoltInsights],
     group: day1AfternoonGroup,
+    location: 'Martinez hotel, Meeting Room',
+    subEventId: 114,
   },
   {
     name: 'Anthropology and AI: A perfect marriage.',
     startTime: '16:30',
     endTime: '17:30',
     type: 'Learning Lab',
-    description: `<p><b>Studying the "why" behind consumer choices has never been more important as brands enter people's lives with extraordinary speed and volume; enhancing, shaping and disrupting rituals, identities, communities and lives. This session will focus on how Brands can now do this with intimacy and at scale. The participants will be taken on a journey of how human context is nurtured and codified, how LLMs are limiting and powerful, and why anthropology is the single largest lever in predicting how successful a brand can be. The session will also offer initial complimentary access to all attendees for the new Anthropologic Insight Platform from Quilt AI. Brands and Agencies are welcome.</b></p>`,
+    description: `<p><b>Studying the "why" behind consumer choices has never been more important as brands enter people's lives with extraordinary speed and volume; enhancing, shaping and disrupting rituals, identities, communities and lives.</b></p><p>This session will focus on how Brands can now do this with intimacy and at scale. The participants will be taken on a journey of how human context is nurtured and codified, how LLMs are limiting and powerful, and why anthropology is the single largest lever in predicting how successful a brand can be. The session will also offer initial complimentary access to all attendees for the new Anthropologic Insight Platform from Quilt AI. Brands and Agencies are welcome.</p>`,
     speakers: [AnuragBanerjee, DrAngadChowdhry],
     sponsors: [QuiltAI],
     group: day1AfternoonGroup,
+    location: 'Martinez hotel, Meeting Room',
+    subEventId: 115,
   },
   {
     name: 'Unlocking Insights from the Digital World',
@@ -234,6 +248,8 @@ export const day1Slots: EventSlot[] = [
     speakers: [AliciaDean, JamesHanson, ChristiKobierecka],
     sponsors: [CurveAnalytics],
     group: day1AfternoonGroup,
+    location: 'Martinez hotel, Meeting Room',
+    subEventId: 116,
   },
   {
     name: 'Early event registration and welcome drinks at Martinez',
@@ -241,6 +257,7 @@ export const day1Slots: EventSlot[] = [
     endTime: '20:00',
     type: 'Networking',
     group: day1EveningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   }
 ];
 
@@ -253,6 +270,7 @@ export const day2Slots: EventSlot[] = [
     type: 'Networking',
     description: `<p><b>This exclusive seated breakfast reception is designed to facilitate intimate roundtable conversations among invited guests.</b></p><p>We begin with breakfast and networking, followed by a keynote presentation, and conclude with moderated roundtable discussions to encourage open exchange and dialogue. If you have received an invitation, please confirm your attendance so you would be in the list. Kindly arrive before 7:45 AM to take your assigned seat. Unconfirmed seats may be released to guests on the waiting list due to limited capacity of 70 attendees.</p>`,
     group: day2EarlyMorningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'Insights to Intelligence 2030: the new playbook to power people-centric growth',
@@ -263,6 +281,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [NicoStouthart, PamelaForbus, MyraldaDerks],
     sponsors: [Kantar],
     group: day2EarlyMorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Main conference: registration and networking',
@@ -270,6 +289,7 @@ export const day2Slots: EventSlot[] = [
     endTime: '09:45',
     type: 'Networking',
     group: day2MorningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'Opening remarks by the hosts',
@@ -278,6 +298,7 @@ export const day2Slots: EventSlot[] = [
     description: `<p><b>Tony and Bilge will open Day 2, Chartting the Journey: New Frontiers of Marketing</b></p><p>During the day, we will examine today’s risks, blind spots, and emerging opportunities—where organizations are thriving, where they are missing the mark, and what the shifting horizon truly looks like.</p>`,
     speakers: [BilgeBalci, TonyCostella],
     group: day2MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Creative Intelligence: Redefining the Role of Insights in the Age of AI',
@@ -289,6 +310,7 @@ export const day2Slots: EventSlot[] = [
     moderators: [JamesHanson],
     sponsors: [CurveAnalytics],
     group: day2MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Taste, the New Frontier',
@@ -299,6 +321,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [IremEnginKinyas, IzzyPugh, PaulMcGowan, NamitaMediratta],
     sponsors: [GMC2],
     group: day2MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Creativity is the Compass: From insight to impact in the cognitive age',
@@ -308,6 +331,7 @@ export const day2Slots: EventSlot[] = [
     description: `<p><b>More data and more content are not creating better work, they are creating more sameness.</b></p><p>Despite unprecedented access to tools and insight, many brands struggle to create work that truly resonates. The challenge is no longer access, but what we do with it, as AI accelerates discovery while creativity determines impact.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Move from insight to impact, by connecting data, strategy and creative execution more effectively</li><li class='agenda-dialog__description__list-item'>Use AI to accelerate discovery, while ensuring human curiosity, judgment and empathy shape the outcome</li><li class='agenda-dialog__description__list-item'>Build distinctive brand work, by turning insight into differentiated experiences rather than more content</li></ul>`,
     speakers: [SabrinaGoddenTuma],
     group: day2MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Pack as Power: Creativity That Drives Behavior',
@@ -318,6 +342,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [SherylGorranBrie, MeganWatson],
     sponsors: [Behaviorally],
     group: day2MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Codifying Creativity Without Killing It: How scalable insight systems can fuel, not constrain, bold creative thinking',
@@ -328,6 +353,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [BenBilboul, SorinPatilinet, SabrinaMucig],
     moderators: [InnaMerenkova],
     group: day2MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Networking Lunch',
@@ -335,6 +361,7 @@ export const day2Slots: EventSlot[] = [
     endTime: '13:30',
     type: 'Networking',
     group: day2MorningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'The Dawn of the Agentic Brand Building Brand Equity in a Machine-Readable, Human-Lovable Economy',
@@ -344,6 +371,7 @@ export const day2Slots: EventSlot[] = [
     description: `<p><b>The brands that win the agentic era won't just be loved. They'll be legible.</b></p><p>AI agents are rewriting the rules of discovery, comparison, and choice. Appearing often is no longer enough, brands must earn a place on the shortlist an agent surfaces and a human trusts. In this keynote, Thomas Marzano introduces the Legible-Lovable Law and the Brand Constitution, a new compounding asset for an era where touchpoints dissolve and AI renders the experience itself.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Understand why performance-era logic is breaking down, and what agentic discovery means for brand strategy</li><li class='agenda-dialog__description__list-item'>Apply the Legible-Lovable Law, designing brands that AI can read and humans can love</li><li class='agenda-dialog__description__list-item'>Build a Brand Constitution, turning brand coherence into a durable competitive advantage</li></ul>`,
     speakers: [ThomasMarzano],
     group: day2MiddayGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'The CMO Perspective: Introducing the Human Context Platform',
@@ -354,6 +382,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [AnuragBanerjee, MariaGarrido],
     sponsors: [QuiltAI],
     group: day2MiddayGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'System 3 Thinking: Winning in an AI-Mediated World',
@@ -365,6 +394,7 @@ export const day2Slots: EventSlot[] = [
     moderators: [StevePhillips],
     sponsors: [Zappi],
     group: day2MiddayGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Networking Coffee',
@@ -372,6 +402,7 @@ export const day2Slots: EventSlot[] = [
     endTime: '15:30',
     type: 'Networking',
     group: day2MiddayGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'From Human Insight to Cultural Impact: Creativity That Drives Growth',
@@ -382,6 +413,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [LucasHulsebos, AnneHinz],
     sponsors: [DVJInsights],
     group: day2AfternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Future Forward: Emerging Consumer Opportunities at the Intersection of Culture, Content and Technology',
@@ -391,6 +423,7 @@ export const day2Slots: EventSlot[] = [
     description: `<p><b>Consumers don't just want great products anymore. They want brands that get the world they're living in.</b></p><p>Economic pressure. Social fragmentation. Technological acceleration. The bar for relevance has never been higher and it's rising in real time. In this session, Natasha Hritzuk, VP & Head of Corporate Research at Warner Bros. Discovery, maps five emerging consumer opportunity spaces that are redefining what it means to connect, engage, and matter. Culture is moving faster. Communities are shaping influence in real time. The brands keeping up are the ones worth watching.</p><h4 class='agenda-dialog__description__caption'>Key Takeaways for the Audience:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Understand the new consumer expectations shaping the next era of brand relevance, engagement and growth.</li><li class='agenda-dialog__description__list-item'>Learn how culture, communities and real-time signals are influencing consumer behaviour and marketing effectiveness.</li><li class='agenda-dialog__description__list-item'>Act on what's next, using content, technology, and cultural insight to build deeper connection and lasting relevance</li></ul>`,
     speakers: [NatashaHritzuk],
     group: day2AfternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Reading Culture: How Brands Get It Sometimes Wrong and How to Get It Right',
@@ -401,6 +434,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [AnastasiaZdoroviak, AnnaKepkaOliveira, RaquelNavarro, FrankBrezout],
     moderators: [KimferFlaneryRye],
     group: day2AfternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Networking Coffee',
@@ -408,6 +442,7 @@ export const day2Slots: EventSlot[] = [
     endTime: '17:30',
     type: 'Networking',
     group: day2AfternoonGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'How to reinvent Marketing to create Growth?',
@@ -417,6 +452,7 @@ export const day2Slots: EventSlot[] = [
     description: `<p><b>When everything feels urgent, the safest move is the most dangerous one.</b></p><p>In a world of constant change, ROI and KPIs have become lifebuoys but clinging to them can paralyze the very organisations they're meant to guide. This keynote cuts through the noise with a sharp, practical case for making bold choices, fuelling creativity, and using AI to drive real growth across people, brands, and sales.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Embrace tough trade-offs, turning difficult choices into the unlocks that drive growth</li><li class='agenda-dialog__description__list-item'>Integrate brand, AI, and team strategies, with frameworks that actually work together in practice</li><li class='agenda-dialog__description__list-item'>Structure your team and plan for growth, building the organization that can move fast and win</li></ul>`,
     speakers: [GaelDeTalhouet],
     group: day2LateafternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Building Brands Across Content Ecosystems',
@@ -427,6 +463,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [VeraChien, AartiBhaskaran, ChrisCourtneySmith, JasmineDawson],
     moderators: [MariaPaulaCapuzzo],
     group: day2LateafternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Panel of CMOs: New Frontiers of Marketing',
@@ -437,6 +474,7 @@ export const day2Slots: EventSlot[] = [
     speakers: [ClaudiaCalori, RaniAlHajji, CarleeWolfe, JoanTan, SophieBaillyMaitre],
     moderators: [LiubovRuchinskaya],
     group: day2LateafternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Gala Networking Dinner Reception followed by the Party',
@@ -445,6 +483,7 @@ export const day2Slots: EventSlot[] = [
     type: 'Networking',
     description: `<p><b>Join us for an unforgettable evening of networking, fine dining, and entertainment at our exclusive Gala Networking Dinner Reception, followed by a vibrant after-party.</b></p><p>Guests will enjoy a generous selection of French cuisine, premium drinks, and an elegant atmosphere designed to encourage meaningful connections with fellow attendees and industry leaders. The evening will be enhanced by the smooth sounds of live saxophone music and captivating performances from talented singers, creating the perfect setting for conversation and celebration.</p><p>As the night unfolds, the energy will rise as we transition into the party, where a live DJ will take over and keep the dance floor alive with great music and entertainment. This exclusive experience is limited to invited guests and promises a memorable blend of networking, hospitality, and celebration.</p>`,
     group: day2EveningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   }
 ];
 
@@ -457,6 +496,7 @@ export const day3Slots: EventSlot[] = [
     type: 'Networking',
     description: `<p><b>This exclusive seated breakfast reception is designed to facilitate intimate roundtable conversations among invited guests.</b></p><p>We begin with breakfast and networking, followed by a keynote presentation, and conclude with moderated roundtable discussions to encourage open exchange and dialogue. If you have received an invitation, please confirm your attendance so you would be in the list. Kindly arrive before 7:45 AM to take your assigned seat. Unconfirmed seats may be released to guests on the waiting list due to limited capacity of 70 attendees.</p>`,
     group: day3EarlyMorningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'Pathways for Growth',
@@ -466,6 +506,7 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>Amid shifting tides and evolving markets, sustainable growth comes from focusing on what works. Professor Byron Sharp shares practical, research-backed insights into the enduring principles that help brands grow and thrive through change.</b></p>`,
     speakers: [ByronSharp],
     group: day3EarlyMorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Main conference: registration and networking',
@@ -473,6 +514,7 @@ export const day3Slots: EventSlot[] = [
     endTime: '09:45',
     type: 'Networking',
     group: day3MorningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'Opening remarks by the hosts',
@@ -481,6 +523,7 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>Daniel and Vesna will open Day 3, Full Sail to Growth: Growth Despite Adversity.</b></p><p>During the day, we will focus on application moving from exploration to execution under real-world pressure, including uncertainty, volatility, and constrained resources.</p>`,
     speakers: [DanielKim, VesnaHajnek],
     group: day3MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'The End of Insights as We Know It: Building the Always-On Decision Engine',
@@ -490,6 +533,7 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>The insights function was built for a world that no longer exists. Time to rebuild it.</b></p><p>AI is putting insight directly into the hands of decision-makers. The goal is no longer to generate more insights but to anticipate what's needed and enable faster, better decisions rooted in deep consumer understanding. Drawing on real examples from eBay's Global Consumer Insights team, this keynote shows what it looks like to evolve from a function into an enterprise capability.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Move beyond insight generation, shifting the team's role toward anticipating and enabling smarter, faster decisions</li><li class='agenda-dialog__description__list-item'>Build an always-on AI-powered intelligence ecosystem, keeping the customer at the center as the system scales</li><li class='agenda-dialog__description__list-item'>Transform insights into an enterprise capability, using eBay's journey as a practical blueprint</li></ul>`,
     speakers: [ThomasWalker],
     group: day3MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'We Burned Down Our Brand Tracker. Here\'s What We Built Instead: How GALLO Stopped Measuring Awareness and Started Owning Mindshare',
@@ -500,6 +544,7 @@ export const day3Slots: EventSlot[] = [
     speakers: [JessicaReiter, LouiseLeitsch],
     sponsors: [Appinio],
     group: day3MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'The return to truth',
@@ -509,6 +554,7 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>AI can fake the face, the voice, and the respondent. It can't fake truth.</b></p><p>We live in a paradox: more information, less certainty. In a world where GenAI manufactures synthetic research at scale, the most valuable brand asset is no longer data or creativity, it's truth! In this provocative keynote, Unilever's Global CMI Leader Nihan Sahan Eren confronts the Trust Crisis head-on: the future of research isn't more data. It's better interpretation.</p><h4 class='agenda-dialog__description__caption'>In this keynote, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Navigate the Trust Crisis, as GenAI blurs the line between real and synthetic research</li><li class='agenda-dialog__description__list-item'>Move from correlation to causality, separating signal from noise in an era of information overload</li><li class='agenda-dialog__description__list-item'>Make truth your most durable asset as the one thing AI cannot manufacture</li></ul>`,
     speakers: [NihanSahan],
     group: day3MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Rebuilding Trust: How Modernizing a Legacy Healthcare Brand Drove Growth Without Losing Its Core',
@@ -519,6 +565,7 @@ export const day3Slots: EventSlot[] = [
     speakers: [NicoleTudosie, JenniferPicard],
     sponsors: [EyeSee],
     group: day3MorningGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Networking Lunch',
@@ -526,6 +573,7 @@ export const day3Slots: EventSlot[] = [
     endTime: '13:00',
     type: 'Networking',
     group: day3MorningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'Building Future-Ready Insights Organisations in the Age or AI',
@@ -534,6 +582,7 @@ export const day3Slots: EventSlot[] = [
     type: 'Keynote',
     speakers: [ElaineRodrigo],
     group: day3MiddayGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Powering Innovation with Macro Trends Foresight, using AI Analytics',
@@ -544,6 +593,7 @@ export const day3Slots: EventSlot[] = [
     speakers: [EmilyDobbing, GiuliaIorio],
     sponsors: [CurveAnalytics],
     group: day3MiddayGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'How to Sell Your Ideas to C-Suite Executives',
@@ -553,6 +603,8 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>This session goes beyond the obvious and into the psychology, blind spots and real dynamics of what it takes to get a C-suite to back your idea, secure genuine buy-in and feel like the decision was theirs.</b></p><h4 class='agenda-dialog__description__caption'>Attendees will learn:</h4><p>Why the real question in a C-suite conversation is never "is this a good idea?" and what question they're actually answering</p><p>How to reframe the cost of inaction so that saying no feels riskier than saying yes</p><p>The three blind spots that can kill your strong ideas, even when the preparation was flawless</p>`,
     speakers: [RichardMoore],
     group: day3MiddayGroup,
+    location: 'Martinez hotel, Meeting Room',
+    subEventId: 117,
     isParallel: true,
   },
   {
@@ -560,9 +612,11 @@ export const day3Slots: EventSlot[] = [
     startTime: '14:00',
     endTime: '14:45',
     type: 'Learning Lab',
-    description: `<p><b>Microsoft will showcase how AI is transforming workforce, leadership practices, organization's operating and business models at Cannes Lions, with a focused session on practical, value-add, and scalable adoption. The session highlights real-world approaches to building people-centric AI capabilities and accelerating organizational impact. This session will serve as an introduction to the Think Tank as a space for collaboration, thought leadership, and product incubation between Microsoft and customers.</b></p>`,
+    description: `<p><b>Microsoft will showcase how AI is transforming workforce, leadership practices, organization's operating and business models at Cannes Lions, with a focused session on practical, value-add, and scalable adoption.</b></p><p>The session highlights real-world approaches to building people-centric AI capabilities and accelerating organizational impact. This session will serve as an introduction to the Think Tank as a space for collaboration, thought leadership, and product incubation between Microsoft and customers.</p>`,
     speakers: [YelenaMammadova],
     group: day3MiddayGroup,
+    location: 'Martinez hotel, Meeting Room',
+    subEventId: 118,
     isParallel: true,
   },
   {
@@ -573,6 +627,8 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>Sticky Messages</b></p><p>Most presentations have key messages. Few of them are ever remembered. This interactive training is for anyone whose work needs to land, travel and inspire action. It goes beyond structure and slide design and into the cognitive science, communication principles and practical tools that determine why some messages stick — and most don't.</p><h4 class='agenda-dialog__description__caption'>Attendees will learn:</h4><p>Why most key messages die the moment the presentation ends and what the ones that survive have in common</p><p>The core ingredients of a message engineered to be remembered and acted upon</p><p>How to apply those principles immediately to strengthen the key messages of your next presentation</p>`,
     speakers: [SergioBenavent],
     group: day3MiddayGroup,
+    location: 'Martinez hotel, Meeting Room',
+    subEventId: 119,
     isParallel: true,
   },
   {
@@ -581,6 +637,7 @@ export const day3Slots: EventSlot[] = [
     endTime: '15:00',
     type: 'Networking',
     group: day3MiddayGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'AI Doesn\'t Know What\'s True. Neither Do We',
@@ -590,6 +647,7 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>AI Doesn't Know What's True. Neither Do We.</b></p><p>AI excels at making anything sound plausibly true, and soon it will commoditize intelligence entirely as decision makers opt for its speed and low cost. We can stake our claim as the function to curate data and train AI agents to surface truth more reliably. But what if the intelligence AI is replacing was never as rigorous as we claimed? Are we applying standards that would pass the rigor of other functions  or are we just parroting vendor outputs? This session confronts an uncomfortable truth: if we can't distinguish good evidence from plausible noise today, AI won't save us. It will simply automate our blind spots at scale.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Distinguish empirical evidence from plausible noise and apply that standard to everything we do</li><li class='agenda-dialog__description__list-item'>See evidence in practice with "Five Evidence-Based Principles for Advertising Effectiveness"</li><li class='agenda-dialog__description__list-item'>Make the case — to your CMO and your CFO for why evidence rigor is the one capability AI cannot commoditize</li></ul>`,
     speakers: [PamelaForbus],
     group: day3AfternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Driving Insights Transformation Holistically',
@@ -600,6 +658,7 @@ export const day3Slots: EventSlot[] = [
     speakers: [PinakiDutt, FennyLeautier, BegoniaFafian],
     moderators: [PaviGupta],
     group: day3AfternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'How leaders make high-stakes decisions — in real time, with real risk',
@@ -610,6 +669,7 @@ export const day3Slots: EventSlot[] = [
     speakers: [DaraghKelly, RossDempsey],
     sponsors: [Stravito],
     group: day3AfternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Networking Coffee',
@@ -617,6 +677,7 @@ export const day3Slots: EventSlot[] = [
     endTime: '17:00',
     type: 'Networking',
     group: day3AfternoonGroup,
+    location: 'Martinez hotel, Collabaration Room',
   },
   {
     name: 'The Missing P: Why the Next Growth Frontier Is Physical Experience',
@@ -626,6 +687,7 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>Your brand is easier to find than ever. And harder to feel than ever.</b></p><p>As AI accelerates sameness, most teams are doubling down on communications and missing the layer where trust, memory, and recommendation are actually won. The next growth frontier isn't digital. It's physical. In this keynote, discover The Experience Mix/The 5 S's: Signal, Space, Service, Systems, and Story, a practical framework for finding the whitespace between channels, reducing friction and building brands that stay desirable, memorable, and recommendable.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Find the overlooked whitespace, identifying where emotional preference is built and lost between channels</li><li class='agenda-dialog__description__list-item'>Apply The 5 S's, reducing friction and strengthening brand experience across every physical touchpoint</li><li class='agenda-dialog__description__list-item'>Build brands that are felt, not just found, turning lived moments into lasting memory and recommendation</li></ul>`,
     speakers: [BenStead],
     group: day3LateafternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Human.AI: Hi-Tech AND Hi-Touch: How to Transform Insights at the Speed of Right, Without Losing the Human Truth',
@@ -636,6 +698,7 @@ export const day3Slots: EventSlot[] = [
     speakers: [HakanYurdakul, NiteshPriyadarshi],
     sponsors: [BoltInsights],
     group: day3LateafternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Caring for Those Who Care: How Recognition Builds Trust in Turbulent Times',
@@ -645,6 +708,7 @@ export const day3Slots: EventSlot[] = [
     description: `<p><b>In turbulent times, growth shifts toward brands that are trusted. And trust is built by standing for something real.</b></p><p>Veterinarians have one of the highest suicide rates of any profession. Yet the wellbeing crisis gripping the profession remains largely invisible. Nestlé Purina's Thank You Vets platform changed that; a pan-European communications initiative built on a single, powerful insight and a simple message: "We see your care." Recognised by the European Parliament, it turned brand purpose into a societal movement.</p><h4 class='agenda-dialog__description__caption'>In this session, you will learn how to:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>Build on insight that actually matters, grounding a brand platform in a real human tension</li><li class='agenda-dialog__description__list-item'>Turn recognition into impact, using gratitude and visibility as tools for genuine emotional connection</li><li class='agenda-dialog__description__list-item'>Scale purpose beyond marketing, creating initiatives that transcend brand communication and drive societal change</li></ul>`,
     speakers: [IrinaKabanova],
     group: day3LateafternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Panel of CIOs: Growth despite adversity',
@@ -652,9 +716,10 @@ export const day3Slots: EventSlot[] = [
     endTime: '18:50',
     type: 'Panel',
     description: `<p><b>Insights is being reshaped from every direction at once, and the old operating model no longer holds.</b></p><p>Across the day, we have seen the same pattern emerge: AI is accelerating decision-making, traditional measurement is being rewritten, truth is becoming harder to define, and organisations are struggling to turn insight into action at speed. At the same time, growth is shifting toward brands that build trust, create meaningful experiences and move faster on what matters. This panel brings together Chief Insights Officers to cut through the signals and define what it actually takes to lead in this new reality.</p><h4 class='agenda-dialog__description__caption'>Key questions we will tackle:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>How must the insights function evolve to stay influential, moving from reporting to enabling faster, higher‑quality decisions across the organisation?</li><li class='agenda-dialog__description__list-item'>What does it take to balance speed, scale and trust, as AI, new measurement approaches and synthetic data reshape how insight is created and used?</li><li class='agenda-dialog__description__list-item'>Which capabilities will define leading organisations, from turning insight into action, to driving transformation, to building brands that are trusted, felt and chosen?</li></ul>`,
-    speakers: [JordanCursner, ElaineRodrigo, YannMarois],
+    speakers: [ElaineRodrigo, YannMarois, RisaDuesing],
     moderators: [LiubovRuchinskaya],
     group: day3LateafternoonGroup,
+    location: 'Martinez hotel, Gala Room',
   },
   {
     name: 'Cocktails & Networking Reception',
@@ -663,5 +728,6 @@ export const day3Slots: EventSlot[] = [
     type: 'Networking',
     sponsors: [Stravito],
     group: day3EveningGroup,
+    location: 'Martinez hotel, Collabaration Room',
   }
 ];

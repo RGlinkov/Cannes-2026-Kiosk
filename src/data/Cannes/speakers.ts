@@ -446,10 +446,10 @@ export const MariaGarrido: Speaker = {
 export const MariaPaulaCapuzzo: Speaker = {
   fullName: 'Maria Paula Capuzzo',
   company: 'Colgate-Palmolive',
-  position: 'Division President',
+  position: 'Former President, Africa Eurasia Middle East',
   country: 'Switzerland',
   avatarUrl: avatars[getAvatarKey('Maria Paula Capuzzo')],
-  linkedInUrl: 'https://www.linkedin.com/in/mariapaulacapuzzo/'
+  linkedInUrl: 'Maria Paula Capuzzo | LinkedIn'
 };
 
 export const MeganWatson: Speaker = {
@@ -833,10 +833,10 @@ export const NamitaMediratta: Speaker = {
 export const RisaDuesing: Speaker = {
   fullName: 'Risa Duesing',
   company: 'Kraft Heinz',
-  position: '',
-  country: '',
+  position: 'Vice President, Global Head of Consumer Insights & Marketing Analytics',
+  country: 'United States',
   avatarUrl: avatars[getAvatarKey('Risa Duesing')],
-  linkedInUrl: ''
+  linkedInUrl: 'https://www.linkedin.com/in/risa-duesing-schwartz-952ab71/'
 };
 
 // ==================== ALL SPEAKERS ====================
