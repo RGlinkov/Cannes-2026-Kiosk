@@ -35,7 +35,9 @@ export interface EventSlot {
   show?: Speaker[]
   sponsors?: Partner[]
   group?: EventSlotGroup
-  isParallel?: boolean
+  isParallel?: boolean|undefined;
+  location?: string|undefined,
+  subEventId?: number|undefined
 }
 
 export interface EventSection {

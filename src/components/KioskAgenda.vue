@@ -38,11 +38,13 @@
         :class="{ 'kagenda__slot--networking': slot.type === 'Networking' }" @click="openSlot(slot)">
         <span class="kagenda__slot-time">
           {{ slot.startTime }}<template v-if="slot.endTime"> – {{ slot.endTime }}</template>
+          <span v-if="slot.location" class="kagenda__slot-location">{{ slot.location }}</span>
         </span>
         <span class="kagenda__slot-main">
           <span class="kagenda__slot-meta">
             <span v-if="slot.type" class="kagenda__chip">{{ slot.type }}</span>
             <span v-if="slot.isParallel" class="kagenda__chip kagenda__chip--accent">Parallel — choose one</span>
+            <span v-if="slot.subEventId" class="kagenda__chip kagenda__chip--accent">Registration required</span>
           </span>
           <span class="kagenda__slot-name" v-html="slot.name"></span>
           <span v-if="showSpeakers && people(slot).length" class="kagenda__slot-people">
@@ -64,6 +66,7 @@
         <div class="kdialog__head">
           <span class="kdialog__time">
             {{ selectedSlot.startTime }}<template v-if="selectedSlot.endTime"> – {{ selectedSlot.endTime }}</template>
+            <span v-if="selectedSlot.location" class="kdialog__location">{{ selectedSlot.location }}</span>
           </span>
           <button type="button" class="kdialog__close" aria-label="Close" @click="selectedSlot = null">✕</button>
         </div>
@@ -71,8 +74,9 @@
         <div class="kdialog__scroll">
           <div class="kdialog__chips">
             <span v-if="selectedSlot.type" class="kagenda__chip">{{ selectedSlot.type }}</span>
-            <span v-if="selectedSlot.isParallel" class="kagenda__chip kagenda__chip--accent">Parallel — choose one</span>
             <span v-if="selectedSlot.group?.title" class="kagenda__chip">{{ selectedSlot.group.title }}</span>
+            <span v-if="selectedSlot.isParallel" class="kagenda__chip kagenda__chip--accent">Parallel — choose one</span>
+            <span v-if="selectedSlot.subEventId" class="kagenda__chip kagenda__chip--accent">Registration required</span>
           </div>
 
           <h2 class="kdialog__name" v-html="selectedSlot.name"></h2>
@@ -261,6 +265,13 @@ watch([activeDay, activeGroup], () => window.scrollTo({ top: 0 }))
   color: var(--accent);
 }
 .kagenda__slot--networking .kagenda__slot-time { color: #d0d0d0; }
+.kagenda__slot-location {
+  display: block;
+  margin-top: 6px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #d0d0d0;
+}
 
 .kagenda__slot-main { flex: 1; display: flex; flex-direction: column; gap: 12px; }
 .kagenda__slot-meta { display: flex; gap: 12px; flex-wrap: wrap; }
@@ -320,6 +331,7 @@ watch([activeDay, activeGroup], () => window.scrollTo({ top: 0 }))
   padding: 28px 40px 0;
 }
 .kdialog__time { font-size: 34px; font-weight: 700; color: var(--accent); }
+.kdialog__location { display: block; margin-top: 6px; font-size: 24px; font-weight: 600; color: #d0d0d0; }
 .kdialog__close {
   width: 96px; height: 96px;
   border: 2px solid rgba(255, 255, 255, 0.25);
