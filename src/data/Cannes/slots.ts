@@ -84,7 +84,8 @@ import {
   VesnaHajnek,
   VijayRaj,
   YannMarois,
-  YelenaMammadova
+  YelenaMammadova,
+  ZsuzsannaSzak
 } from './speakers'
 import {
   Appinio,
@@ -716,7 +717,7 @@ export const day3Slots: EventSlot[] = [
     endTime: '18:50',
     type: 'Panel',
     description: `<p><b>Insights is being reshaped from every direction at once, and the old operating model no longer holds.</b></p><p>Across the day, we have seen the same pattern emerge: AI is accelerating decision-making, traditional measurement is being rewritten, truth is becoming harder to define, and organisations are struggling to turn insight into action at speed. At the same time, growth is shifting toward brands that build trust, create meaningful experiences and move faster on what matters. This panel brings together Chief Insights Officers to cut through the signals and define what it actually takes to lead in this new reality.</p><h4 class='agenda-dialog__description__caption'>Key questions we will tackle:</h4><ul class='agenda-dialog__description__list'><li class='agenda-dialog__description__list-item'>How must the insights function evolve to stay influential, moving from reporting to enabling faster, higher‑quality decisions across the organisation?</li><li class='agenda-dialog__description__list-item'>What does it take to balance speed, scale and trust, as AI, new measurement approaches and synthetic data reshape how insight is created and used?</li><li class='agenda-dialog__description__list-item'>Which capabilities will define leading organisations, from turning insight into action, to driving transformation, to building brands that are trusted, felt and chosen?</li></ul>`,
-    speakers: [ElaineRodrigo, YannMarois, RisaDuesing],
+    speakers: [ElaineRodrigo, YannMarois, RisaDuesing, ZsuzsannaSzak],
     moderators: [LiubovRuchinskaya],
     group: day3LateafternoonGroup,
     location: 'Martinez hotel, Gala Room',

@@ -839,6 +839,15 @@ export const RisaDuesing: Speaker = {
   linkedInUrl: 'https://www.linkedin.com/in/risa-duesing-schwartz-952ab71/'
 };
 
+export const ZsuzsannaSzak: Speaker = {
+  fullName: 'Zsuzsanna Szak',
+  company: 'Henkel',
+  position: 'Director Innovation & Communication, Laundry & Home Care Europe',
+  country: 'Germany',
+  avatarUrl: avatars[getAvatarKey('Zsuzsanna Szak')],
+  linkedInUrl: 'https://www.linkedin.com/in/zsuzsanna-szak-581b7216/'
+};
+
 // ==================== ALL SPEAKERS ====================
 export const speakers: Speaker[] = [
   LiubovRuchinskaya,
@@ -933,4 +942,5 @@ export const speakers: Speaker[] = [
   LouiseLeitsch,
   NamitaMediratta,
   RisaDuesing,
+  ZsuzsannaSzak,
 ];
