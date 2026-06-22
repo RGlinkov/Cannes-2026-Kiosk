@@ -209,6 +209,11 @@ watch([activeDay, activeGroup], () => window.scrollTo({ top: 0 }))
   overflow-x: auto;
   padding: 24px 4px;
   -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.kagenda__groups::-webkit-scrollbar {
+  display: none;
 }
 .kagenda__group {
   flex: 0 0 auto;
