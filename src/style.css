@@ -10,6 +10,9 @@ html,
 body {
   background: #0b0b0e;
   overscroll-behavior: none;
+  /* Allow scrolling but disable pinch-zoom / double-tap zoom of the page.
+     The Leaflet map overrides this on its own container, so it still zooms. */
+  touch-action: pan-x pan-y;
 }
 
 body {

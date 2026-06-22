@@ -221,13 +221,17 @@ onMounted(() => {
     zoomControl: false,
     minZoom: 3,        // can't zoom out past continent
     maxZoom: 6,        // can't zoom in past country level
-    worldCopyJump: true
+    // Keep the view inside a single world copy so the map can't be dragged
+    // off into empty grey space.
+    maxBounds: L.latLngBounds([-85, -180], [85, 180]),
+    maxBoundsViscosity: 1.0
   })
 
-  // Dark basemap.
+  // Dark basemap. `noWrap` stops the world repeating past the bounds.
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
     subdomains: 'abcd',
-    maxZoom: 6
+    maxZoom: 6,
+    noWrap: true
   }).addTo(map)
 
   markersLayer = L.layerGroup().addTo(map)
