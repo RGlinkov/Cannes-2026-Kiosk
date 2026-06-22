@@ -20,7 +20,8 @@
                 type="button"
                 class="ksponsors__logo"
                 :aria-label="`Open ${partner.name} card`"
-                @click="openPartner(partner, activeTier)">
+                @click="openPartner(partner, activeTier)"
+                density="compact">
                 <img v-if="partner.logoUrl" :src="partner.logoUrl" :alt="partner.name" :style="{ height: logoHeight(activeIndex) }" />
                 <span v-else class="ksponsors__fallback" :style="{ fontSize: logoHeight(activeIndex, 0.35) }">{{ partner.name }}</span>
               </button>
@@ -144,7 +145,7 @@ watch(() => props.orientation, startCarousel)
 watch(selected, isOpen => (isOpen ? stopCarousel() : startCarousel()))
 
 /* Tier 0 biggest, each next tier 20% smaller (mirrors partners.vue). */
-const BASE_REM = 6
+const BASE_REM = 4.5
 const logoHeight = (tierIndex: number, factor = 1): string =>
   `${BASE_REM * factor * (1 - 0.15  * tierIndex)}rem`
 
