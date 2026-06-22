@@ -380,12 +380,12 @@ export const JoannaDumont: Speaker = {
   linkedInUrl: 'https://www.linkedin.com/in/joanna-dumont'
 };
 
-export const JordanCursner: Speaker = {
-  fullName: 'Jordan Cursner',
+export const JordanCusner: Speaker = {
+  fullName: 'Jordan Cusner',
   company: 'Inspire Brands',
   position: 'Senior Director, Consumer Insights and Research',
   country: 'United States',
-  avatarUrl: avatars[getAvatarKey('Jordan Cursner')],
+  avatarUrl: avatars[getAvatarKey('Jordan Cusner')],
   linkedInUrl: 'https://www.linkedin.com/in/jcusner/'
 };
 
@@ -423,15 +423,6 @@ export const LucasHulsebos: Speaker = {
   country: 'Netherlands',
   avatarUrl: avatars[getAvatarKey('Lucas Hulsebos')],
   linkedInUrl: 'https://www.linkedin.com/in/lucas-hulsebos-2101952/'
-};
-
-export const MarcelaMelero: Speaker = {
-  fullName: 'Marcela Melero',
-  company: 'Unilever',
-  position: 'Chief Growth Officer Dove Personal Care North America and Dove Masterbrand',
-  country: 'United States',
-  avatarUrl: avatars[getAvatarKey('Marcela Melero')],
-  linkedInUrl: 'https://www.linkedin.com/in/marcela-melero-10b68229a/'
 };
 
 export const MariaGarrido: Speaker = {
@@ -598,7 +589,7 @@ export const RaviDhar: Speaker = {
 
 export const RichardMoore: Speaker = {
   fullName: 'Richard Moore',
-  company: 'R Moore Consulting Ltd.',
+  company: 'Art of Sell',
   position: 'Founder',
   country: 'United Kingdom',
   avatarUrl: avatars[getAvatarKey('Richard Moore')],
@@ -891,12 +882,11 @@ export const speakers: Speaker[] = [
   JessicaReiter,
   JoanTan,
   JoannaDumont,
-  JordanCursner,
+  JordanCusner,
   JulianPrynn,
   KalindiMehta,
   KimferFlaneryRye,
   LucasHulsebos,
-  MarcelaMelero,
   MariaGarrido,
   MariaPaulaCapuzzo,
   MeganWatson,
