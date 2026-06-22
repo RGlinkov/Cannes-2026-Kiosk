@@ -22,7 +22,13 @@
 
     <Transition name="kpage" mode="out-in">
       <div class="kspeakers__grid" :class="`kspeakers__grid--${orientation}`" :key="page">
-        <div v-for="speaker in pageSpeakers" :key="speaker.fullName" class="kspeakers__card">
+        <button
+          v-for="speaker in pageSpeakers"
+          :key="speaker.fullName"
+          type="button"
+          class="kspeakers__card"
+          :aria-label="`Open ${speaker.fullName} details`"
+          @click="openSpeaker(speaker)">
           <img v-if="speaker.avatarUrl" :src="speaker.avatarUrl" :alt="speaker.fullName"
             class="kspeakers__img" :class="`kspeakers__img--${orientation}`" />
           <div v-else class="kspeakers__img kspeakers__img--placeholder"
@@ -34,7 +40,7 @@
             <p class="kspeakers__company" :class="`kspeakers__company--${orientation}`">{{ speaker.company }}</p>
             <p class="kspeakers__position" :class="`kspeakers__position--${orientation}`">{{ speaker.position }}</p>
           </div>
-        </div>
+        </button>
       </div>
     </Transition>
 
@@ -42,11 +48,41 @@
     <div class="kspeakers__progress" aria-hidden="true">
       <div class="kspeakers__progress-fill" :key="progressKey"></div>
     </div>
+
+    <!-- ---- speaker details card ---- -->
+    <div v-if="selected" class="kcard" @click.self="close">
+      <div class="kcard__panel" :class="`kcard__panel--${orientation}`">
+        <div class="kcard__bar" :class="`kcard__bar--${orientation}`"></div>
+
+        <button type="button" class="kcard__close" aria-label="Close" @click="close">✕</button>
+
+        <img v-if="selected.avatarUrl" :src="selected.avatarUrl" :alt="selected.fullName"
+          class="kcard__avatar" :class="`kcard__avatar--${orientation}`" />
+        <div v-else class="kcard__avatar kcard__avatar--placeholder" :class="`kcard__avatar--${orientation}`">
+          {{ initials(selected.fullName) }}
+        </div>
+
+        <h2 class="kcard__name" :class="`kcard__name--${orientation}`">{{ selected.fullName }}</h2>
+        <p v-if="selected.company" class="kcard__company" :class="`kcard__company--${orientation}`">{{ selected.company }}</p>
+        <p v-if="selected.position" class="kcard__position" :class="`kcard__position--${orientation}`">{{ selected.position }}</p>
+
+        <template v-if="selected.linkedInUrl">
+          <div class="kcard__qr" :class="`kcard__qr--${orientation}`">
+            <img v-if="qrDataUrl" :src="qrDataUrl" alt="QR code to LinkedIn profile" />
+            <span v-else class="kcard__qr-loading">…</span>
+          </div>
+          <p class="kcard__hint" :class="`kcard__hint--${orientation}`">Scan with your phone to view the LinkedIn profile</p>
+        </template>
+
+        <button type="button" class="kcard__back" :class="`kcard__back--${orientation}`" @click="close">Back to speakers</button>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount, PropType } from 'vue'
+import { ref, computed, watch, onMounted, onBeforeUnmount, PropType } from 'vue'
+import QRCode from 'qrcode'
 import { Speaker } from '@/services/types'
 import type { Orientation } from '@/composables/useOrientation'
 
@@ -93,6 +129,39 @@ const prevPage = () => {
 
 const initials = (name: string): string =>
   name.split(/\s+/).filter(Boolean).map(w => w[0]).slice(0, 2).join('').toUpperCase()
+
+/* ---- speaker details card ---- */
+const selected = ref<Speaker | null>(null)
+const qrDataUrl = ref('')
+
+const openSpeaker = async (speaker: Speaker) => {
+  selected.value = speaker
+  qrDataUrl.value = ''
+  if (!speaker.linkedInUrl) return
+  try {
+    // black-on-white with a quiet zone: maximum scan reliability on a screen
+    qrDataUrl.value = await QRCode.toDataURL(speaker.linkedInUrl, {
+      width: 640,
+      margin: 2,
+      errorCorrectionLevel: 'M',
+      color: { dark: '#0b0b0e', light: '#ffffff' }
+    })
+  } catch {
+    qrDataUrl.value = ''
+  }
+}
+
+const close = () => {
+  selected.value = null
+  qrDataUrl.value = ''
+}
+
+/* Pause auto-rotation while a card is open so it can't swap the page out
+   from under the visitor; restart the timer fresh on close. */
+watch(selected, isOpen => {
+  if (isOpen) window.clearInterval(rotateTimer)
+  else restartTimer()
+})
 
 onMounted(restartTimer)
 onBeforeUnmount(() => window.clearInterval(rotateTimer))
@@ -179,13 +248,24 @@ onBeforeUnmount(() => window.clearInterval(rotateTimer))
   .kpage-leave-active { transition: none; }
 }
 
-/* ---- card ---- */
+/* ---- card (tappable) ---- */
 .kspeakers__card {
   display: flex;
   flex-direction: column;
   align-items: center;
   min-height: 0;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
+.kspeakers__card:active { transform: scale(0.97); }
+.kspeakers__card:active .kspeakers__img { border-color: var(--accent); }
 
 .kspeakers__img {
   border-radius: 50%;
@@ -279,4 +359,123 @@ onBeforeUnmount(() => window.clearInterval(rotateTimer))
 @media (prefers-reduced-motion: reduce) {
   .kspeakers__progress { display: none; }
 }
+
+/* ---- speaker details card overlay ---- */
+.kcard {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kcard__panel {
+  position: relative;
+  max-width: calc(100vw - 48px);
+  max-height: 95vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #15151a;
+  border-radius: 28px;
+  overflow: hidden auto;
+  text-align: center;
+}
+.kcard__panel--portrait  { width: 1000px; padding: 0 72px 64px; }
+.kcard__panel--landscape { width: 860px;  padding: 0 64px 48px; }
+
+.kcard__bar { height: 14px; background: var(--accent); }
+.kcard__bar--portrait  { width: calc(100% + 144px); margin-bottom: 56px; }
+.kcard__bar--landscape { width: calc(100% + 128px); margin-bottom: 36px; }
+
+.kcard__close {
+  position: absolute;
+  top: 36px;
+  right: 36px;
+  width: 96px;
+  height: 96px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: #f5f5f5;
+  font-size: 40px;
+  cursor: pointer;
+}
+
+.kcard__avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--accent);
+  border: 4px solid rgba(255, 255, 255, 0.12);
+}
+.kcard__avatar--portrait  { width: 360px; height: 360px; margin-bottom: 32px; }
+.kcard__avatar--landscape { width: 240px; height: 240px; margin-bottom: 20px; }
+.kcard__avatar--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: #0b0b0e;
+}
+.kcard__avatar--placeholder.kcard__avatar--portrait  { font-size: 120px; }
+.kcard__avatar--placeholder.kcard__avatar--landscape { font-size: 80px; }
+
+.kcard__name {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.kcard__name--portrait  { font-size: 60px; }
+.kcard__name--landscape { font-size: 42px; }
+
+.kcard__company {
+  margin-top: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #f5f5f5;
+}
+.kcard__company--portrait  { font-size: 34px; }
+.kcard__company--landscape { font-size: 28px; }
+
+.kcard__position {
+  margin-top: 8px;
+  font-weight: 500;
+  color: #d0d0d0;
+}
+.kcard__position--portrait  { font-size: 28px; }
+.kcard__position--landscape { font-size: 24px; }
+
+/* QR on a white panel — dark modules on light is what scanners expect */
+.kcard__qr {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+}
+.kcard__qr--portrait  { width: 380px; height: 380px; margin-top: 48px; border-radius: 24px; }
+.kcard__qr--landscape { width: 240px; height: 240px; margin-top: 28px; border-radius: 18px; }
+.kcard__qr--portrait img  { width: 348px; height: 348px; }
+.kcard__qr--landscape img { width: 216px; height: 216px; }
+.kcard__qr-loading { font-size: 72px; color: #0b0b0e; }
+
+.kcard__hint { font-weight: 600; }
+.kcard__hint--portrait  { margin-top: 34px; font-size: 34px; }
+.kcard__hint--landscape { margin-top: 24px; font-size: 28px; }
+
+.kcard__back {
+  width: 100%;
+  border: none;
+  border-radius: 22px;
+  background: var(--accent);
+  color: #0b0b0e;
+  font: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.kcard__back--portrait  { min-height: 130px; margin-top: 48px; font-size: 38px; }
+.kcard__back--landscape { min-height: 100px; margin-top: 28px; font-size: 32px; }
 </style>
