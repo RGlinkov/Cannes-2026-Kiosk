@@ -497,15 +497,6 @@ export const NicoStouthart: Speaker = {
   linkedInUrl: 'https://www.linkedin.com/in/nico-stouthart-5455ab/'
 };
 
-export const NicoleTudosie: Speaker = {
-  fullName: 'Nicole Tudosie',
-  company: 'EyeSee',
-  position: 'Senior Business Development Director',
-  country: 'United Kingdom',
-  avatarUrl: avatars[getAvatarKey('Nicole Tudosie')],
-  linkedInUrl: 'https://www.linkedin.com/in/nicoletudosie/'
-};
-
 export const NihanSahan: Speaker = {
   fullName: 'Nihan Sahan',
   company: 'Unilever',
@@ -839,6 +830,15 @@ export const ZsuzsannaSzak: Speaker = {
   linkedInUrl: 'https://www.linkedin.com/in/zsuzsanna-szak-581b7216/'
 };
 
+export const JorisDeBruyne: Speaker = {
+  fullName: 'Joris De Bruyne',
+  company: 'EyeSee',
+  position: 'CEO',
+  country: 'Belgium',
+  avatarUrl: avatars[getAvatarKey('Joris De Bruyne')],
+  linkedInUrl: 'https://www.linkedin.com/in/jorisdebruyne'
+};
+
 // ==================== ALL SPEAKERS ====================
 export const speakers: Speaker[] = [
   LiubovRuchinskaya,
@@ -895,7 +895,6 @@ export const speakers: Speaker[] = [
   NatashaHritzuk,
   NathanJamieBates,
   NicoStouthart,
-  NicoleTudosie,
   NihanSahan,
   NiteshPriyadarshi,
   PamelaForbus,
@@ -933,4 +932,5 @@ export const speakers: Speaker[] = [
   NamitaMediratta,
   RisaDuesing,
   ZsuzsannaSzak,
+  JorisDeBruyne,
 ];

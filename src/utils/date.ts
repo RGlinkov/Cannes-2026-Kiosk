@@ -1,7 +1,11 @@
+import moment from "moment"
+
 // Standalone equivalent of @/utils/date-utils -> formatDateOnly
-export const formatDateOnly = (date: Date): string =>
-  new Date(date).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric'
-  })
+const unifiedDateFormat = 'DD.MM.YYYY'
+function formatDateOnly (
+  date: Date | undefined
+): String {
+  const momentDate = moment.utc(date, "YYYY-MM-DD")
+  return momentDate.format(unifiedDateFormat)
+}
+export { formatDateOnly }
